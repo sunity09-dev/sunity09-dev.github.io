@@ -90,12 +90,99 @@ select('.handle').onclick = async () => {
   }
 };
 
-if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
-  document.querySelectorAll('.btn').forEach(button => {
-    button.addEventListener('pointermove', event => {
-      const rect = button.getBoundingClientRect();
-      button.style.setProperty('--shine', (event.clientX - rect.left) + 'px');
-    });
-    button.addEventListener('pointerleave', () => button.style.removeProperty('--shine'));
+const shineEnabled = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
+document.querySelectorAll('.btn').forEach(button => {
+  button.addEventListener('pointermove', event => {
+    if (!shineEnabled.matches || event.pointerType === 'touch') return;
+    const x = event.clientX - button.getBoundingClientRect().left;
+    button.style.setProperty('--shine', x + 'px');
   });
+  button.addEventListener('pointerleave', () => button.style.removeProperty('--shine'));
+});
+
+function startCodeStream(container) {
+  const lines = [
+    'import { ref, computed } from "vue"',
+    'const projects = await fetchProjects()',
+    'const active = ref(null)',
+    'const filter = ref("all")',
+    'const search = ref("")',
+    'export function usePortfolio(items) {',
+    '  const visible = computed(() => {',
+    '    return items.filter(({ tags }) =>',
+    '      filter.value === "all" || tags.includes(filter.value)',
+    '    )',
+    '  })',
+    '  const cache = new Map()',
+    '  async function openProject(id) {',
+    '    const data = await api.get("/projects/" + id)',
+    '    active.value = data',
+    '    cache.set(id, data)',
+    '    await router.push({ name: "project", params: { id } })',
+    '  }',
+    '  return { visible, openProject, active }',
+    '}',
+    'const app = createApp(Portfolio)',
+    'app.use(router)',
+    'app.mount("#app")',
+    'async function fetchProjects() {',
+    '  const response = await fetch("/projects")',
+    '  return response.json()',
+    '}'
+  ];
+  const symbols = '01abcdef.+$#=*{}[]  ';
+  const noise = length => Array.from({length}, () => symbols[Math.floor(Math.random() * symbols.length)]).join('');
+  const track = document.createElement('div');
+  track.className = 'code-track';
+  const rows = lines.map((code, index) => {
+    const row = document.createElement('div');
+    row.dataset.line = String(index + 1).padStart(2, '0');
+    row.append(code, document.createElement('span'));
+    row.lastChild.textContent = '   ' + noise(60);
+    track.append(row);
+    return row;
+  });
+  container.append(track);
+
+  let index = 13;
+  let typed = 39;
+  function render() {
+    const row = rows[index];
+    row.className = 'active';
+    row.firstChild.data = lines[index].slice(0, typed);
+    row.lastChild.textContent = noise(6) + row.lastChild.textContent.slice(6);
+  }
+  render();
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = false;
+  let timer;
+  function tick() {
+    if (typed < lines[index].length) {
+      typed++;
+      render();
+      timer = setTimeout(tick, 45 + Math.random() * 45);
+      return;
+    }
+    rows[index].className = '';
+    rows[index].lastChild.textContent = '   ' + noise(60);
+    index = (index + 1) % lines.length;
+    typed = lines[index].search(/\S/) + 1;
+    track.append(track.firstChild);
+    track.animate([{translate:'0 1lh'}, {translate:'0 0'}], {duration:320, easing:'ease-out'});
+    render();
+    timer = setTimeout(tick, 350);
+  }
+  function updatePlayback() {
+    clearTimeout(timer);
+    if (visible && !document.hidden && !reduced.matches) timer = setTimeout(tick, 500);
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    updatePlayback();
+  }).observe(container);
+  reduced.addEventListener('change', updatePlayback);
+  document.addEventListener('visibilitychange', updatePlayback);
 }
+
+startCodeStream(select('.code-stream'));
