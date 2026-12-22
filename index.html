@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0c0c">
   <title>Ruslan Sluyanov — Fullstack-разработчик | Сайты, CRM и веб-сервисы</title>
-  <meta name="description" content="Разрабатываю сайты, маркетплейсы и CRM-системы для бизнеса. Посмотрите проекты MovHub, Bigon, Автоюрист и Фотомир и обсудите вашу задачу со мной в Telegram.">
+  <meta name="description" content="С 2020 года разрабатываю сайты, маркетплейсы и CRM-системы для бизнеса. Посмотрите проекты MovHub, Bigon, Автоюрист и Фотомир и обсудите вашу задачу со мной в Telegram.">
   <link rel="icon" href="assets/rs.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <script defer src="main.js"></script>
+  <script defer src="main.js?v=2"></script>
 </head>
 <body id="top">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -33,7 +33,7 @@
       <div class="copy">
         <div class="eyebrow">Fullstack-разработчик</div>
         <h1 lang="en">Ruslan<br><span>Sluyanov.</span></h1>
-        <p>Создаю сайты, веб-сервисы и CRM для бизнеса.<br class="wide"> От первого прототипа до запуска и поддержки.</p>
+        <p>С 2020 года создаю сайты и CRM-системы.<br class="wide"> Запускаю и поддерживаю веб-сервисы.</p>
         <div class="actions">
           <a class="btn primary" href="https://t.me/s_unityy" target="_blank" rel="noopener">Обсудить проект<svg class="icon"><use href="#up"/></svg></a>
           <a class="btn ghost" href="#projects">Мои работы<svg class="icon"><use href="#down"/></svg></a>
@@ -53,22 +53,22 @@
     <div class="grid" id="cards">
       <button class="project" data-id="mov">
         <span class="cover"><img width="1200" height="800" src="assets/mov.webp" alt="Главная страница MovHub"></span>
-        <span class="info"><strong>MovHub</strong><span>Онлайн-кинотеатр с поиском по настроению</span></span>
+        <span class="info"><strong>MovHub</strong><span>Онлайн-кинотеатр с поиском по описанию и подборками по настроению</span></span>
         <span class="go"><svg class="icon"><use href="#up"/></svg></span>
       </button>
       <button class="project" data-id="bigon">
         <span class="cover"><img width="1200" height="800" src="assets/bigon.webp" alt="Каталог и карточка объявления Bigon"></span>
-        <span class="info"><strong>Bigon</strong><span>Маркетплейс товаров и услуг</span></span>
+        <span class="info"><strong>Bigon</strong><span>Маркетплейс с поиском на карте и встроенным чатом покупателей и продавцов</span></span>
         <span class="go"><svg class="icon"><use href="#up"/></svg></span>
       </button>
       <button class="project" data-id="crm">
         <span class="cover"><img loading="lazy" width="1200" height="800" src="assets/crm.webp" alt="Демонстрационная панель аналитики"></span>
-        <span class="info"><strong>Автоюрист</strong><span>CRM для юридической компании</span></span>
+        <span class="info"><strong>Автоюрист</strong><span>Юридическая CRM с иерархией ролей и обновлением данных в реальном времени</span></span>
         <span class="go"><svg class="icon"><use href="#up"/></svg></span>
       </button>
       <button class="project" data-id="foto">
         <span class="cover"><img loading="lazy" width="1200" height="800" src="assets/foto.webp" alt="Витрина магазина Фотомир"></span>
-        <span class="info"><strong>Фотомир</strong><span>Интернет-магазин фототоваров и услуг печати</span></span>
+        <span class="info"><strong>Фотомир</strong><span>Интернет-магазин фототоваров с выбором формата и тиража для печати</span></span>
         <span class="go"><svg class="icon"><use href="#up"/></svg></span>
       </button>
     </div>
@@ -93,9 +93,10 @@
   <section class="wrap block split" id="about">
     <div class="profile"><h2>Обо мне</h2><img src="assets/ruslan.webp" alt="Ruslan Sluyanov" loading="lazy" width="160" height="160"></div>
     <div class="bio">
-      <p>Я Руслан, fullstack-разработчик. Работаю и с тем, что видит клиент, и с тем, что происходит после нажатия кнопки «Отправить».</p>
+      <p>Я Руслан, fullstack-разработчик. Начал разрабатывать сайты и CRM-системы в 2020 году, ещё до широкого распространения ИИ-помощников для написания кода.</p>
+      <p>Сам проектирую базу данных, пишу серверную часть и собираю интерфейс. Например, в CRM для юристов я настроил права доступа для разных отделов и передачу данных по WebSocket.</p>
       <p>Начинаю с разговора о задаче. Вместе определяем, что нужно для запуска, разбиваем работу на этапы и согласуем сроки. На каждом этапе показываю, как работает продукт.</p>
-      <ul class="stack"><li>TypeScript</li><li>Vue</li><li>SvelteKit</li><li>NestJS</li><li>MongoDB</li><li>SQLite</li></ul>
+      <ul class="stack"><li>TypeScript</li><li>Vue</li><li>SvelteKit</li><li>NestJS</li><li>WebSocket</li><li>MongoDB</li><li>SQLite</li></ul>
     </div>
   </section>
 </main>
@@ -118,7 +119,7 @@
     <h2 id="modal-title"></h2>
     <p class="subtitle"></p>
     <h3>Задача</h3><p class="task"></p>
-    <h3>Что я сделал</h3><p class="solution"></p>
+    <div class="solution"></div>
     <ul class="stack"></ul>
     <a class="btn primary" href="https://t.me/s_unityy" target="_blank" rel="noopener">Обсудить похожий проект<svg class="icon"><use href="#up"/></svg></a>
   </div>
